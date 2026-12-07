@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tempo Map Extractor | Tapetown Studio</title>
+<meta name="description" content="Free browser-local tempo map extractor for live recordings. Detect natural tempo drift from a WAV or tap beats with your spacebar, audition with click, and export DAW .mid tempo maps.">
+<link rel="canonical" href="https://tempo.tapetownstudio.com/">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tapetown Studio">
+<meta property="og:title" content="Tempo Map Extractor">
+<meta property="og:description" content="Extract a DAW-ready .mid tempo map from a live recording without quantizing the band. Auto-detect beats or tap along with Spacebar, inspect the BPM curve, verify with click, zero uploads.">
+<meta property="og:url" content="https://tempo.tapetownstudio.com/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Tempo Map Extractor | Tapetown Studio">
+<meta name="twitter:description" content="Free browser-local WAV beat tracker, Spacebar tap-along mapper, BPM curve editor, and DAW .mid tempo map exporter. Zero uploads, zero accounts.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/hanken-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.tapetownstudio.com/#organization",
+      "name": "Tapetown Studio",
+      "alternateName": ["Tapetown", "TapeTown"],
+      "url": "https://www.tapetownstudio.com/",
+      "logo": "https://static.wixstatic.com/media/e386b1_4312bd4026a142abb2116891d058d692~mv2.png",
+      "description": "Independent mixing, mastering, and live recording studio in Denmark with a mix studio in central Aarhus (open and operating), a recording studio on Djursland, and The Reserve at Friland on Djursland inside Mols Bjerge National Park (about 30 minutes from Aarhus, under 10 minutes from Aarhus Airport), opening in 2027.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Aarhus",
+        "addressCountry": "DK"
+      },
+      "sameAs": [
+        "https://www.youtube.com/@Tapetown",
+        "https://www.instagram.com/_tapetown_/",
+        "https://www.facebook.com/Tapetown/",
+        "https://www.discogs.com/label/1115952-Tapetown-Studio",
+        "https://www.wikidata.org/wiki/Q141609879",
+        "https://musicbrainz.org/place/3ca874cb-f20a-45b9-a1b9-62f84a5beb29",
+        "https://github.com/tapetown-audio"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.tapetownstudio.com/#rasmus-bredvig",
+      "name": "Rasmus Bredvig",
+      "jobTitle": "Producer and mixing engineer",
+      "url": "https://www.tapetownstudio.com/rasmus-bredvig",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "ORCID",
+        "value": "0009-0009-3449-3097",
+        "url": "https://orcid.org/0009-0009-3449-3097"
+      },
+      "sameAs": [
+        "https://orcid.org/0009-0009-3449-3097"
+      ],
+      "worksFor": { "@id": "https://www.tapetownstudio.com/#organization" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.tapetownstudio.com/#gustav-scheel",
+      "name": "Gustav Scheel",
+      "jobTitle": "Mixing and mastering engineer",
+      "url": "https://www.tapetownstudio.com/gustav-scheel",
+      "sameAs": [
+        "https://www.gustavscheel.com/"
+      ],
+      "worksFor": { "@id": "https://www.tapetownstudio.com/#organization" }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://tempo.tapetownstudio.com/#app",
+      "name": "Tempo Map Extractor",
+      "alternateName": "tempo-map-extractor",
+      "url": "https://tempo.tapetownstudio.com/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "browserRequirements": "Requires a modern browser with File API, SVG, and Web Audio API support",
+      "isAccessibleForFree": true,
+      "license": "https://opensource.org/license/mit",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free browser-local tempo map extractor for live recordings. Detect natural tempo drift from local WAV files or tap beats with your spacebar, verify lock with a live click overlay, edit beat markers, and export Standard MIDI (.mid), CSV, REAPER Markers, and JSON files with zero uploads.",
+      "featureList": [
+        "Browser-local WAV reader supporting 16/24/32-bit PCM, 32/64-bit IEEE float, BWF, and RF64",
+        "Percussion-focused 60-2500 Hz multi-band onset detector and adaptive dynamic-programming beat tracker",
+        "Spacebar Tap-Along mode over Web Audio playback for acoustic, quiet, or rubato recordings",
+        "Interactive monochrome SVG waveform and BPM-vs-Time curve with draggable and nudgeable beat markers",
+        "Sample-accurate Web Audio click audition toggle to verify beat lock by ear",
+        "Standard MIDI File Type 0 (.mid) export with 480 PPQN, 0xFF 0x51 Set Tempo events, 0xFF 0x58 Time Signature, 0xFF 0x06 Bar markers, and optional audio lead-in alignment",
+        "Per-beat and per-bar CSV, REAPER Region/Marker Manager CSV, structured JSON, and copyable studio text report"
+      ],
+      "publisher": { "@id": "https://www.tapetownstudio.com/#organization" },
+      "author": { "@id": "https://www.tapetownstudio.com/#organization" }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://tempo.tapetownstudio.com/#source",
+      "name": "@tapetown-audio/tempo-map-extractor",
+      "codeRepository": "https://github.com/Tapetown-Audio/tempo-map-extractor",
+      "programmingLanguage": "JavaScript",
+      "runtimePlatform": "Web Browser / Node.js 18+",
+      "license": "https://opensource.org/license/mit",
+      "description": "Zero-dependency ESM tempo-map extraction engine for live recordings: onset beat tracker, tap-along converter, and Standard MIDI (.mid), CSV, REAPER marker, and JSON exporters.",
+      "author": { "@id": "https://www.tapetownstudio.com/#organization" },
+      "creator": [
+        { "@id": "https://www.tapetownstudio.com/#rasmus-bredvig" },
+        { "@id": "https://www.tapetownstudio.com/#gustav-scheel" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://tempo.tapetownstudio.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why build a tempo map instead of quantizing a live band to a grid?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Quantizing stretches audio to force a band onto a fixed BPM, which introduces phase smear across multi-mic drums and removes the natural push and pull between verses and choruses. A tempo map bends the DAW timeline to follow the band instead, giving you bar lines, tempo-synced delays, and easy punch-ins while leaving the recorded audio untouched."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my WAV files uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. WAV decoding, onset analysis, beat tracking, click playback, and MIDI file generation all run locally inside your browser. Audio files never leave your computer, and no accounts, tracking cookies, or analytics scripts are loaded."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which DAWs can import the exported .mid tempo map?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The exported file is a standard SMF Type 0 MIDI file at 480 PPQN containing 0xFF 0x51 Set Tempo events, 0xFF 0x58 Time Signature events, and 0xFF 0x06 Bar markers. It imports directly into Pro Tools, Logic Pro, Cubase, REAPER, Ableton Live, and Studio One."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When should I use Tap-Along Mode instead of Auto-Detect Beats?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Auto-Detect relies on clear low- and mid-frequency drum or percussion transients. For solo acoustic guitar, fingerpicked folk, rubato slowcore, drumless intros, or songs with pauses and fermatas, switch to Tap-Along Mode and tap the Spacebar along with playback, then nudge any marker directly on the waveform."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the Preserve Audio Lead-In option do in the MIDI export?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most real recordings have a fraction of a second of room tone or count-in before Bar 1 Beat 1. With Preserve Audio Lead-In enabled, the MIDI file inserts a timed pickup measure at tick 0 so Bar 1 lands at the exact WAV timestamp when both the WAV and the .mid file are imported at session 0:00.000."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">skip to the content</a>
+<div class="page">
+<div class="wrap">
+
+<header class="site-head">
+  <div>
+    <a class="site-name" href="/">tempo-map-extractor</a>
+    <div class="tagline">browser-local beat tracking, tap-along mapping, and daw midi tempo map export</div>
+  </div>
+  <nav class="site-nav" aria-label="Main">
+    <a href="#content">tool</a>
+    <a href="#guide">guide</a>
+    <a href="#faq">faq</a>
+    <a href="https://github.com/Tapetown-Audio/tempo-map-extractor">github</a>
+  </nav>
+</header>
+
+<main id="content">
+<section class="block lead" aria-labelledby="tool-heading">
+  <h1 class="intro" id="tool-heading">Tempo Map Extractor</h1>
+  <p class="sub-intro">Extract a DAW-ready <code>.mid</code> tempo map from a live recording without quantizing the band. Auto-detect drifting beats or tap along with Spacebar, verify lock with a live click overlay, and export for Pro Tools, Logic Pro, Cubase, REAPER, Ableton Live, and Studio One. Zero uploads, zero accounts, MIT open source.</p>
+
+  <div class="track-box" id="drop-wav" tabindex="0" role="button" aria-label="Select or drop a local WAV file">
+    <div class="track-box-head">
+      <span class="track-tag">Local Audio File (WAV / BWF / RF64)</span>
+      <span class="track-state" id="wav-state">empty</span>
+    </div>
+    <div class="track-name" id="wav-name">Drop a WAV file here or click to select</div>
+    <div class="track-meta" id="wav-meta">Drum mix, kick/snare bus, or full stereo bounce works cleanly (16/24/32-bit PCM or 32/64-bit float, up to 10 min window)</div>
+    <input type="file" id="input-wav" accept=".wav,.bwf,audio/wav,audio/x-wav" hidden>
+  </div>
+
+  <div class="action-strip">
+    <button type="button" class="btn btn-primary btn-plain" id="load-demo-btn">Load built-in drifting live drum demo (116 &rarr; 122 &rarr; 118 BPM)</button>
+    <button type="button" class="btn" id="clear-btn" disabled>Clear</button>
+  </div>
+
+  <p class="privacy-note">Runs 100% locally in your browser via chunked PCM reads. Audio never leaves your computer.</p>
+
+  <div class="notice-box sev-fail" id="wav-error" hidden role="alert">
+    <div class="notice-title">Unable to read WAV file</div>
+    <p id="wav-error-text"></p>
+  </div>
+
+  <!-- MODE & ANALYSIS CONTROLS -->
+  <div class="mode-bar" role="group" aria-label="Tracking mode">
+    <span class="controls-label">mode</span>
+    <button type="button" class="mode-btn" id="mode-auto-btn" data-mode="auto" aria-pressed="true">Auto-Detect Beats</button>
+    <button type="button" class="mode-btn" id="mode-tap-btn" data-mode="tap" aria-pressed="false">Tap-Along Mode (Spacebar)</button>
+    <span class="mode-hint" id="mode-hint-text">Percussion 60-2500 Hz onset tracker + adaptive tempo drift</span>
+  </div>
+
+  <div class="param-bar" id="auto-param-bar">
+    <div class="param-group">
+      <label for="min-bpm-input">Min BPM</label>
+      <input type="number" class="num-input" id="min-bpm-input" min="30" max="240" step="1" value="60">
+    </div>
+    <div class="param-group">
+      <label for="max-bpm-input">Max BPM</label>
+      <input type="number" class="num-input" id="max-bpm-input" min="40" max="300" step="1" value="190">
+    </div>
+    <div class="param-group">
+      <label for="time-sig-select">Meter</label>
+      <select class="select-input" id="time-sig-select">
+        <option value="4/4" selected>4/4</option>
+        <option value="3/4">3/4</option>
+        <option value="6/8">6/8</option>
+        <option value="2/4">2/4</option>
+        <option value="5/4">5/4</option>
+      </select>
+    </div>
+    <button type="button" class="btn" id="reanalyze-btn" disabled>Re-analyze</button>
+    <button type="button" class="btn" id="half-bpm-btn" disabled title="Keep every second beat (half tempo)">0.5x Half</button>
+    <button type="button" class="btn" id="double-bpm-btn" disabled title="Insert midpoint between every beat (double tempo)">2x Double</button>
+  </div>
+
+  <!-- TAP-ALONG BAR -->
+  <div class="tap-bar" id="tap-panel" hidden>
+    <div class="tap-bar-row">
+      <button type="button" class="btn btn-primary tap-pad" id="tap-beat-btn" disabled>Tap Beat (Spacebar)</button>
+      <button type="button" class="btn" id="tap-play-btn" disabled>Play &amp; Tap from 0:00</button>
+      <button type="button" class="btn" id="tap-undo-btn" disabled>Undo Last Tap</button>
+      <button type="button" class="btn btn-danger" id="tap-clear-btn" disabled>Clear Taps</button>
+      <span class="bright num" id="tap-counter" style="margin-left:auto;">0 taps</span>
+    </div>
+    <p class="xs muted">Press <kbd>Space</kbd> (or click Tap Beat) on each quarter note while listening. Works on quiet acoustic guitars, rubato takes, or tracks with stops. You can also nudge or delete individual taps on the waveform below.</p>
+  </div>
+
+  <!-- RESULTS & EDITOR -->
+  <div id="results-section" class="sub-block" hidden aria-live="polite">
+    <div class="label-row">
+      <h2 class="label-h">tempo readout</h2>
+      <div class="action-strip">
+        <span class="badge" id="res-status-badge">AUTO TRACK</span>
+        <button type="button" class="btn" id="copy-report-top-btn">Copy report</button>
+      </div>
+    </div>
+
+    <div class="notice-box sev-warn" id="warnings-box" hidden style="margin-top:0;margin-bottom:14px;">
+      <div class="notice-title">Tracking notes</div>
+      <div id="warnings-list"></div>
+    </div>
+
+    <div class="readout-sheet">
+      <div class="readout-row">
+        <div class="readout-key">Average BPM</div>
+        <div class="readout-val">
+          <span class="readout-primary num" id="res-mean-bpm">--</span>
+          <span class="muted num" id="res-median-bpm">--</span>
+          <span class="muted num" id="res-stddev-bpm">--</span>
+        </div>
+      </div>
+      <div class="readout-row">
+        <div class="readout-key">Tempo Drift</div>
+        <div class="readout-val">
+          <span class="readout-primary num" id="res-drift-range">--</span>
+          <span class="bright num" id="res-min-max-bpm">--</span>
+          <span class="muted num" id="res-bar-range">--</span>
+        </div>
+      </div>
+      <div class="readout-row">
+        <div class="readout-key">Beats &amp; Bars</div>
+        <div class="readout-val">
+          <span class="readout-primary num" id="res-counts">--</span>
+          <span class="muted num" id="res-first-beat">--</span>
+          <span class="muted num" id="res-meter-readout">--</span>
+        </div>
+      </div>
+      <div class="readout-row">
+        <div class="readout-key">Audio Source</div>
+        <div class="readout-val">
+          <span class="bright" id="res-source-file">--</span>
+          <span class="muted num" id="res-source-meta">--</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRANSPORT & CLICK AUDITION -->
+    <div class="audition-bar" role="group" aria-label="Playback and click audition">
+      <span class="controls-label">audition</span>
+      <button type="button" class="btn btn-primary" id="play-btn">Play</button>
+      <button type="button" class="btn" id="restart-btn">0:00</button>
+      <button type="button" class="seg-btn" id="click-toggle-btn" aria-pressed="true">Click Overlay: ON</button>
+      <span class="transport-time num" id="transport-time">0:00.00 / 0:00.00</span>
+      <div class="audition-meta" id="audition-status">Verify beat lock by ear: high click accents Bar 1 downbeats, lower click marks beats 2-4. Click anywhere on the waveform to seek.</div>
+    </div>
+
+    <!-- WAVEFORM + BEAT MARKERS -->
+    <div class="sub-block">
+      <div class="chart-head">
+        <span class="label-h" style="margin-bottom:0">waveform &amp; beat markers (click to select/seek, drag beat to nudge, Shift+click to add)</span>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="swatch"></span> Bar Downbeat</span>
+          <span class="legend-item"><span class="swatch swatch-warn"></span> Selected Beat</span>
+          <span class="legend-item"><span class="swatch swatch-pass"></span> Playhead</span>
+        </div>
+      </div>
+      <div class="svg-frame">
+        <svg id="waveform-svg" class="wave-svg" viewBox="0 0 780 185" role="application" aria-label="Interactive audio waveform with draggable beat and bar markers"></svg>
+      </div>
+
+      <div class="beat-inspector" id="beat-inspector">
+        <span class="beat-inspector-info num" id="selected-beat-info">Select any beat line on the waveform to nudge, delete, or set as Bar 1.</span>
+        <button type="button" class="btn" id="nudge-m20-btn" disabled>-20 ms</button>
+        <button type="button" class="btn" id="nudge-m5-btn" disabled>-5 ms</button>
+        <button type="button" class="btn" id="nudge-p5-btn" disabled>+5 ms</button>
+        <button type="button" class="btn" id="nudge-p20-btn" disabled>+20 ms</button>
+        <button type="button" class="btn" id="set-downbeat-btn" disabled>Set Bar 1</button>
+        <button type="button" class="btn btn-danger" id="delete-beat-btn" disabled>Delete</button>
+        <button type="button" class="btn" id="reset-edits-btn" disabled>Reset Edits</button>
+      </div>
+    </div>
+
+    <!-- BPM VS TIME CURVE -->
+    <div class="sub-block">
+      <div class="chart-head">
+        <span class="label-h" style="margin-bottom:0">bpm vs. time curve</span>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="swatch"></span> Bar Tempo (BPM)</span>
+          <span class="legend-item"><span class="swatch swatch-info"></span> Per-Beat Tempo</span>
+          <span class="legend-item"><span class="swatch swatch-pass"></span> Mean BPM</span>
+        </div>
+      </div>
+      <div class="svg-frame">
+        <svg id="bpm-chart-svg" viewBox="0 0 780 215" role="img" aria-label="Tempo BPM versus time plot showing natural tempo drift across the recording"></svg>
+      </div>
+    </div>
+
+    <!-- EXPORT PANEL -->
+    <div class="export-box">
+      <div class="label-row" style="margin-bottom:0;">
+        <h3 class="label-h">export tempo map</h3>
+        <span class="xs muted">SMF Type 0 (480 PPQN, 0xFF 0x51 Set Tempo + 0xFF 0x06 Bar markers)</span>
+      </div>
+      <div class="export-options">
+        <div class="param-group" role="group" aria-label="MIDI tempo event resolution">
+          <label>MIDI Resolution</label>
+          <button type="button" class="seg-btn" data-midi-res="beat" aria-pressed="true">Per-Beat</button>
+          <button type="button" class="seg-btn" data-midi-res="bar" aria-pressed="false">Per-Bar</button>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" id="opt-lead-in" checked>
+          Preserve audio lead-in (aligns Bar 1 to WAV timestamp at 0:00.000)
+        </label>
+        <label class="check-label">
+          <input type="checkbox" id="opt-bar-markers" checked>
+          Include Bar markers
+        </label>
+      </div>
+      <div class="action-strip">
+        <button type="button" class="btn btn-primary btn-plain" id="dl-midi-btn">Download .mid Tempo Map</button>
+        <button type="button" class="btn btn-plain" id="dl-csv-btn">Download CSV</button>
+        <button type="button" class="btn btn-plain" id="dl-reaper-btn">Download REAPER Markers (.csv)</button>
+        <button type="button" class="btn btn-plain" id="dl-json-btn">Download JSON</button>
+        <button type="button" class="btn btn-plain" id="copy-report-btn">Copy Report</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCE GUIDE -->
+<section class="block prose" id="guide">
+  <h2 class="label-h">reference guide</h2>
+  <h2>Why use a tempo map instead of quantizing a live band</h2>
+  <p>Good live bands breathe with the arrangement. A verse sits slightly relaxed around 116 BPM, the chorus lifts to 122 BPM for energy, and the bridge settles back near 118 BPM. When an engineer tries to force that take onto a rigid 120 BPM click using time-stretching or Elastic Audio, two problems show up immediately: multi-mic drum bleed smears across transient edits, and the chorus loses the exact rush that made the take feel alive.</p>
+  <p>A <strong>tempo map</strong> flips the workflow around. Instead of moving the band to fit the DAW grid, you teach the DAW grid to follow the band. Your recorded audio stays completely untouched at 100% original sample fidelity, while you still get every practical grid benefit during overdubbing and mixing:</p>
+  <ul class="dash">
+    <li><strong>Tempo-synced delays, tremolos, and modulation:</strong> Quarter-note and dotted-eighth slapback delays stay locked to the snare even when the band speeds up by 5 BPM in the chorus.</li>
+    <li><strong>Clean bar-based editing and punch-ins:</strong> Copying a chorus vocal harmony, setting pre-roll count-ins for overdubs, or automating a filter sweep across 4 bars takes seconds when bar lines match the music.</li>
+    <li><strong>MIDI overdubs and drum reinforcement:</strong> Adding a subtle Juno pad, Hammond organ, or reinforcing a kick shell with a sample lines up visually with bar numbers without rigid robotic timing.</li>
+  </ul>
+
+  <h3>How to import a <code>.mid</code> tempo map into major DAWs</h3>
+  <p>Export with <strong>Preserve audio lead-in</strong> checked when your multitrack WAV files start at session <code>0:00.000</code>. That adds a short timed pickup bar at tick 0 so Bar 1 lands directly on the first real downbeat of your audio.</p>
+
+  <div class="table-wrap">
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>DAW</th>
+          <th>Import Steps</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="bright">Pro Tools</td>
+          <td><code>File &rarr; Import &rarr; MIDI...</code> and check <strong>Import Tempo Map from MIDI File</strong> (plus Key/Meter and Markers if desired).</td>
+          <td>Place audio tracks in Sample timebase before importing so existing WAV regions do not stretch.</td>
+        </tr>
+        <tr>
+          <td class="bright">Logic Pro</td>
+          <td><code>File &rarr; Import &rarr; MIDI File...</code> (or drag the <code>.mid</code> onto the Tracks area) and confirm <strong>Import Tempo? Yes</strong>.</td>
+          <td>Disable Flex Time on recorded audio tracks first so the audio stays unaltered while the grid conforms.</td>
+        </tr>
+        <tr>
+          <td class="bright">Cubase / Nuendo</td>
+          <td><code>File &rarr; Import &rarr; MIDI File...</code> into a project (or open in a new project, then copy the Tempo Track).</td>
+          <td>Ensure audio tracks are set to Linear Time Base (clock icon), not Musical Mode, before loading the tempo track.</td>
+        </tr>
+        <tr>
+          <td class="bright">REAPER</td>
+          <td><code>Insert &rarr; Media file...</code>, select the <code>.mid</code>, and check <strong>Import MIDI tempo map to project tempo map</strong>.</td>
+          <td>Set Project Settings Timebase to <strong>Time</strong> before importing. You can also import the REAPER Markers CSV via Region/Marker Manager.</td>
+        </tr>
+        <tr>
+          <td class="bright">Ableton Live</td>
+          <td>Drag the <code>.mid</code> into Arrangement View at 1.1.1 and click <strong>Yes</strong> when prompted to import tempo and time signature.</td>
+          <td>Turn <strong>Warp OFF</strong> on live multitrack clips before importing so the clips keep their original timing under the moving Master Tempo curve.</td>
+        </tr>
+        <tr>
+          <td class="bright">Studio One</td>
+          <td>Drag the <code>.mid</code> file directly into the Tempo Track lane (or open via <code>Song &rarr; Import File</code>).</td>
+          <td>Set audio track Timestretch mode to <strong>Don't Follow</strong> so the grid maps to the take without stretching audio.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Honest limits (and when Tap-Along works cleaner)</h3>
+  <p>Automatic beat tracking runs a percussion-focused 60 to 2,500 Hz onset envelope paired with a windowed local tempo curve and dynamic programming. That works reliably on rock, post-punk, shoegaze, indie rock, and full-band live multitracks with clear kick and snare hits. Still, automatic detection has real acoustic limits:</p>
+  <ul class="dash">
+    <li><strong>Quiet acoustic or rubato takes:</strong> Fingerpicked indie folk, solo vocals, brushed jazz drums, or slowcore ballads with soft attacks lack sharp percussion transients. Switch to <strong>Tap-Along Mode</strong>, press play, and tap Spacebar to your own musical pulse.</li>
+    <li><strong>Long silences, breakdowns, and fermatas:</strong> When a band stops cold for two bars and restarts on a vocal cue, automatic trackers try to bridge the gap. Delete phantom beats inside the silence or tap the re-entry beat directly on the waveform.</li>
+    <li><strong>Half-time and double-time feel:</strong> Slow 70 BPM ballads with busy 16th-note hats or fast 155 BPM punk grooves can sit near octave boundaries. Use the <code>0.5x Half</code> / <code>2x Double</code> buttons or tighten the Min/Max BPM range and re-analyze.</li>
+    <li><strong>Mid-song meter changes:</strong> A single 2/4 bar or 7/8 turnaround inside a 4/4 track still exports accurate per-beat tempo timestamps, while bar-number labels assume one steady meter. Adjust the meter change bar in your DAW after importing the <code>.mid</code> file.</li>
+  </ul>
+</section>
+
+<!-- FAQ -->
+<section class="block prose" id="faq">
+  <h2 class="label-h">questions</h2>
+  <h2>Frequently asked questions</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <h3 class="faq-q">Why build a tempo map instead of quantizing a live band to a grid?</h3>
+      <p class="faq-a">Quantizing stretches audio to force a band onto a fixed BPM, which introduces phase smear across multi-mic drums and removes the natural push and pull between verses and choruses. A tempo map bends the DAW timeline to follow the band instead, giving you bar lines, tempo-synced delays, and easy punch-ins while leaving the recorded audio untouched.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">Are my WAV files uploaded to a server?</h3>
+      <p class="faq-a">No. WAV decoding, onset analysis, beat tracking, click playback, and MIDI file generation all run locally inside your browser. Audio files never leave your computer, and no accounts, tracking cookies, or analytics scripts are loaded.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">Which DAWs can import the exported .mid tempo map?</h3>
+      <p class="faq-a">The exported file is a standard SMF Type 0 MIDI file at 480 PPQN containing <code>0xFF 0x51</code> Set Tempo events, <code>0xFF 0x58</code> Time Signature events, and <code>0xFF 0x06</code> Bar markers. It imports directly into Pro Tools, Logic Pro, Cubase, REAPER, Ableton Live, and Studio One.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">When should I use Tap-Along Mode instead of Auto-Detect Beats?</h3>
+      <p class="faq-a">Auto-Detect relies on clear low- and mid-frequency drum or percussion transients. For solo acoustic guitar, fingerpicked folk, rubato slowcore, drumless intros, or songs with pauses and fermatas, switch to Tap-Along Mode and tap the Spacebar along with playback, then nudge any marker directly on the waveform.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">What does the Preserve Audio Lead-In option do in the MIDI export?</h3>
+      <p class="faq-a">Most real recordings have a fraction of a second of room tone or count-in before Bar 1 Beat 1. With Preserve Audio Lead-In enabled, the MIDI file inserts a timed pickup measure at tick 0 so Bar 1 lands at the exact WAV timestamp when both the WAV and the <code>.mid</code> file are imported at session <code>0:00.000</code>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CALM TAPETOWN ROUTING -->
+<section class="block" id="tapetown-studio" aria-labelledby="studio-heading">
+  <div class="routing-box">
+    <h2 class="routing-lead" id="studio-heading">Built at Tapetown Studio. Working on live multitracks or an upcoming mix?</h2>
+    <p class="small">Tapetown Studio mixes and masters post-punk, shoegaze, indie rock, dream pop, slowcore, noise/garage rock, indie folk, Americana, alt-country, indie pop, and live albums remotely for bands in Europe, the UK, the US, Canada, Australia, and Scandinavia. Every project is quoted individually in DKK, EUR, or USD after hearing a rough mix, with no public prices.</p>
+    <div class="routing-grid">
+      <div class="routing-card">
+        <div class="routing-name">Rasmus Bredvig</div>
+        <div class="routing-role">Producer and mixing engineer</div>
+        <p class="small">Hybrid analog mixing for post-punk, shoegaze, indie rock, dream pop, noise/garage rock, and live albums.</p>
+        <div class="routing-links">
+          <a href="https://www.tapetownstudio.com/online-mixing">Online mixing</a>
+          <a href="https://www.tapetownstudio.com/post-punk-mixing">Post-punk</a>
+          <a href="https://www.tapetownstudio.com/shoegaze-mixing">Shoegaze</a>
+          <a href="https://www.tapetownstudio.com/indie-rock-mixing">Indie rock</a>
+          <a href="https://www.tapetownstudio.com/live-recording-mixing">Live albums</a>
+          <a href="https://www.tapetownstudio.com/rasmus-bredvig">Profile</a>
+        </div>
+      </div>
+      <div class="routing-card">
+        <div class="routing-name">Gustav Scheel</div>
+        <div class="routing-role">Mixing and mastering engineer</div>
+        <p class="small">Mixing for indie folk, Americana, alt-country, slowcore, and indie pop, plus dynamic mastering for streaming, vinyl, and cassette.</p>
+        <div class="routing-links">
+          <a href="https://www.tapetownstudio.com/folk-country-mixing">Folk &amp; Americana</a>
+          <a href="https://www.tapetownstudio.com/online-mastering">Online mastering</a>
+          <a href="https://www.tapetownstudio.com/gustav-scheel">Profile</a>
+          <a href="https://www.tapetownstudio.com/contact">Request a quote</a>
+        </div>
+      </div>
+    </div>
+    <p class="small muted">Mastering is handled in-house (Gustav Scheel), and with Emil Thomsen at ET Mastering. Send a rough mix via <a href="https://www.tapetownstudio.com/contact">tapetownstudio.com/contact</a> for a personal quote in DKK, EUR, or USD.</p>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-row">
+    <span class="foot-label">Free Tools</span>
+    <div class="foot-links">
+      <a href="https://prep.tapetownstudio.com/">Pre-Flight</a>
+      <a href="https://markers.tapetownstudio.com/">Mix Notes to Markers</a>
+      <a href="https://credits.tapetownstudio.com/">Release Credits</a>
+      <a href="https://phase.tapetownstudio.com/">Phase Lab</a>
+      <a href="https://tempo.tapetownstudio.com/" aria-current="page">Tempo Map Extractor</a>
+      <a href="https://archive.tapetownstudio.com/">Session Archive</a>
+      <a href="https://vinylplanner.tapetownstudio.com/">Vinyl &amp; Cassette Planner</a>
+      <a href="https://recall.tapetownstudio.com/">Recall Sheet</a>
+      <a href="https://acoustics.tapetownstudio.com/">Room Acoustics</a>
+      <a href="https://mcp.tapetownstudio.com/">MCP Server</a>
+    </div>
+  </div>
+  <div class="foot-row">
+    <span class="foot-label">Directories &amp; Archive</span>
+    <div class="foot-links">
+      <a href="https://sessions.tapetownstudio.com/">Tapetown Sessions</a>
+      <a href="https://indielabels.tapetownstudio.com/">Indie Labels</a>
+      <a href="https://vinylpressing.tapetownstudio.com/">Vinyl Pressing</a>
+      <a href="https://cassetteduplication.tapetownstudio.com/">Cassette Duplication</a>
+      <a href="https://musicblogs.tapetownstudio.com/">Music Blogs</a>
+    </div>
+  </div>
+  <div class="foot-row">
+    <span class="foot-label">Tapetown Studio</span>
+    <div class="foot-links">
+      <a href="https://www.tapetownstudio.com/">Studio Home</a>
+      <a href="https://www.tapetownstudio.com/online-mixing">Online Mixing</a>
+      <a href="https://www.tapetownstudio.com/online-mastering">Online Mastering</a>
+      <a href="https://www.tapetownstudio.com/contact">Contact</a>
+      <a href="https://thereserve.dk/">The Reserve (2027)</a>
+      <a href="https://github.com/Tapetown-Audio/tempo-map-extractor">GitHub (MIT)</a>
+    </div>
+  </div>
+  <p>Made by <a href="https://www.tapetownstudio.com/">Tapetown Studio</a>: mix studio in central Aarhus (open and operating), recording studio on Djursland, and <a href="https://thereserve.dk/">The Reserve</a> at Friland on Djursland inside Mols Bjerge National Park (about 30 minutes from Aarhus, under 10 minutes from Aarhus Airport), opening in 2027.</p>
+</footer>
+
+</div>
+</div>
+</body>
+</html>

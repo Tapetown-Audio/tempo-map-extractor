@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Tempo Map Extractor: asset-only Cloudflare Worker serving public/.
+  // Modelled on tapetown-phase-lab, tapetown-preflight, and tapetown-labels.
+  "name": "tapetown-tempo-map",
+  // Tapetown's Cloudflare account, pinned so a wrangler signed in elsewhere fails safely.
+  "account_id": "5424c0e3f10e1e38d1033d320c68ff75",
+  "compatibility_date": "2026-12-07",
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "workers_dev": true,
+  "preview_urls": false,
+  // tempo.tapetownstudio.com uses a Cloudflare for SaaS custom hostname on the
+  // tapetownrecords.com zone and one CNAME in the Wix DNS zone of tapetownstudio.com.
+  "routes": [
+    { "pattern": "tempo.tapetownstudio.com/*", "zone_name": "tapetownrecords.com" }
+  ]
+}

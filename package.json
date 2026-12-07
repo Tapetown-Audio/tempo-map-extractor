@@ -1,0 +1,12 @@
+{
+  "name": "tempo-map-extractor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zero-dependency tempo-map extraction engine (@tapetown-audio/tempo-map-extractor) and browser workbench by Tapetown Studio.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test packages/core/test/tempo-map-extractor.test.js",
+    "build": "node site/build.mjs",
+    "dev": "node site/build.mjs && python3 -m http.server 8791 --directory site/public"
+  }
+}

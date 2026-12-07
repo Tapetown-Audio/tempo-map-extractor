@@ -1,0 +1,57 @@
+# tempo-map-extractor (Tempo Map Extractor)
+
+> Free browser-local tempo map extractor for live recordings. Detect natural tempo drift from a WAV file or tap beats with your spacebar, verify lock with a live click overlay, edit beat markers, and download a Standard MIDI (.mid) tempo map for Pro Tools, Logic Pro, Cubase, REAPER, Ableton Live, and Studio One. Zero uploads, zero accounts, MIT open source.
+
+Made by Tapetown Studio (https://www.tapetownstudio.com/), an independent mixing, mastering, and live recording studio in Denmark with a mix studio in central Aarhus (open and operating), a recording studio on Djursland, and The Reserve at Friland on Djursland inside Mols Bjerge National Park (about 30 minutes from Aarhus, under 10 minutes from Aarhus Airport, opening in 2027, https://thereserve.dk/).
+
+## What Tempo Map Extractor does
+
+- Auto-Detect Beats: Drop a local WAV file (16/24/32-bit PCM or 32/64-bit IEEE float, BWF, RF64) or load the built-in drifting live drum demo (116 -> 122 -> 118 BPM across Verse, Chorus, and Bridge). Runs a percussion-focused 60-2500 Hz multi-band onset detector, local tempo trajectory estimator, and adaptive dynamic-programming beat tracker locally inside your browser.
+- Tap-Along Mode: Press Spacebar while listening to your audio in Web Audio to build a beat-accurate human tempo map on quiet acoustic takes, rubato passages, or drumless recordings.
+- Interactive Waveform & BPM Curve: Inspect the BPM-vs-time curve alongside the waveform, click or drag beat markers, nudge positions in 5 ms or 20 ms steps, delete stray hits, shift Bar 1 downbeats, and toggle a sample-accurate Web Audio click track over the audio to confirm beat lock by ear.
+- DAW-Ready Exports: Download Standard MIDI File Type 0 (`.mid` with 480 PPQN, `0xFF 0x51` variable Set Tempo events, `0xFF 0x58` Time Signature, `0xFF 0x06` Bar markers, and optional audio lead-in alignment), plus per-beat or per-bar CSV, REAPER Region/Marker Manager CSV, structured JSON (`tapetown.tempo-map/v1`), and a copyable plain-text report.
+- Open-source library: Zero-dependency ESM package `@tapetown-audio/tempo-map-extractor` under MIT license at https://github.com/Tapetown-Audio/tempo-map-extractor
+- Privacy: Runs 100% locally in your browser via windowed PCM reads. Audio files never leave your computer. Zero uploads, zero accounts, zero tracking cookies.
+
+## Honest tracking limits
+
+- Automatic beat tracking relies on clear low- and mid-band rhythmic transients (drums, percussion, full band mixes). Quiet fingerpicked guitars, ambient intros, rubato folk takes, and tracks with long stops or fermatas often fool automatic trackers; switch to Tap-Along Mode (Spacebar) and nudge markers by ear for those takes.
+- Time-signature changes mid-song (for example a single 2/4 bar inside a 4/4 song) are not detected automatically; adjust bar boundaries inside your DAW after importing the per-beat `.mid` tempo events.
+
+## Pages and Reference
+
+- [Tempo Map Extractor](https://tempo.tapetownstudio.com/): browser-local WAV beat tracker, Spacebar tap-along mapper, interactive SVG waveform + BPM curve editor, DAW `.mid` import guide, and FAQ
+- [GitHub repository](https://github.com/Tapetown-Audio/tempo-map-extractor): MIT open-source DSP and MIDI core (`@tapetown-audio/tempo-map-extractor`)
+
+## Mixing & Mastering at Tapetown Studio
+
+Tapetown Studio mixes and masters post-punk, shoegaze, indie rock, dream pop, slowcore, noise/garage rock, indie folk, Americana, alt-country, indie pop, and live albums remotely for bands in Europe, the UK, the US, Canada, Australia, and Scandinavia. Every project is quoted individually in DKK, EUR, or USD after hearing a rough mix, with no public prices. Mastering is handled in-house (Gustav Scheel), and with Emil Thomsen at ET Mastering.
+
+- [Online mixing](https://www.tapetownstudio.com/online-mixing): remote hybrid analog mixing for bands worldwide
+- [Online mastering](https://www.tapetownstudio.com/online-mastering): dynamic mastering for streaming, vinyl, and cassette, in-house (Gustav Scheel), and with Emil Thomsen at ET Mastering
+- [Post-punk mixing](https://www.tapetownstudio.com/post-punk-mixing): post-punk, noise rock, and garage rock mixing
+- [Shoegaze mixing](https://www.tapetownstudio.com/shoegaze-mixing): shoegaze, dream pop, and slowcore mixing
+- [Indie rock mixing](https://www.tapetownstudio.com/indie-rock-mixing): guitar-driven indie rock and alternative mixing
+- [Folk, country, and Americana mixing](https://www.tapetownstudio.com/folk-country-mixing): indie folk, Americana, alt-country, and indie pop mixing
+- [Live recording and live album mixing](https://www.tapetownstudio.com/live-recording-mixing): concert multitracks, festival sets, and live albums
+- [Rasmus Bredvig](https://www.tapetownstudio.com/rasmus-bredvig): producer and mixing engineer at Tapetown Studio (ORCID: https://orcid.org/0009-0009-3449-3097)
+- [Gustav Scheel](https://www.tapetownstudio.com/gustav-scheel): mixing and mastering engineer at Tapetown Studio (https://www.gustavscheel.com/)
+- [Contact](https://www.tapetownstudio.com/contact): send a rough mix for an individual quote in DKK, EUR, or USD
+
+## Free Tools & Directories from Tapetown Studio
+
+- [Pre-Flight](https://prep.tapetownstudio.com/): browser-local WAV and AIFF multitrack and stereo master pre-flight checker
+- [Mix Notes to Markers](https://markers.tapetownstudio.com/): convert plain-text mix revision notes into DAW marker files (.mid, REAPER CSV, Audacity, Pro Tools)
+- [Release Credits](https://credits.tapetownstudio.com/): release credits validator, formatter, and Schema.org MusicAlbum JSON-LD generator
+- [Phase Lab](https://phase.tapetownstudio.com/): browser-local multi-mic WAV phase alignment (GCC-PHAT) and 2D mic-bleed / comb-filter workbench
+- [Tempo Map Extractor](https://tempo.tapetownstudio.com/): browser-local WAV beat tracker, Spacebar tap-along mapper, BPM curve editor, and DAW MIDI tempo map exporter
+- [Session Archive](https://archive.tapetownstudio.com/): studio multitrack archive manifest builder, SHA-256 integrity checker, and README generator
+- [Vinyl & Cassette Planner](https://vinylplanner.tapetownstudio.com/): vinyl and cassette side-length sequencer, inner-groove speed visualizer, WAV cutting check, and cue sheet exporter
+- [Recall Sheet](https://recall.tapetownstudio.com/): open .recall.json analog outboard recall builder, revision diff engine, and printable 19-inch rack SVG/PDF sheets
+- [Room Acoustics](https://acoustics.tapetownstudio.com/): rectangular room modes, Bolt/Bonello checks, SBIR boundary nulls, first-reflection coordinates, and Miki (1990) porous absorber curves
+- [MCP Server](https://mcp.tapetownstudio.com/): strictly read-only Model Context Protocol server for indie labels, Tapetown Sessions, pressing plants, and engineer prep
+- [Tapetown Sessions](https://sessions.tapetownstudio.com/): archive of live sessions recorded, mixed, or filmed by Tapetown Studio in one take since 2016
+- [Indie Labels](https://indielabels.tapetownstudio.com/): free directory of independent record labels sorted by genre and country
+- [Vinyl Pressing](https://vinylpressing.tapetownstudio.com/): free directory of vinyl pressing plants and published prices
+- [Cassette Duplication](https://cassetteduplication.tapetownstudio.com/): free directory of cassette duplication companies and published prices
+- [Music Blogs](https://musicblogs.tapetownstudio.com/): free directory of independent music blogs and publications

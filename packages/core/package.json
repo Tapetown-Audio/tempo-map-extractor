@@ -1,0 +1,54 @@
+{
+  "name": "@tapetown-audio/tempo-map-extractor",
+  "version": "1.0.0",
+  "description": "Zero-dependency ESM tempo-map extraction engine for live recordings: percussion onset beat tracker, tap-along converter, and Standard MIDI (.mid), CSV, REAPER marker, and JSON exporters.",
+  "author": {
+    "name": "Tapetown Studio (Rasmus Bredvig & Gustav Scheel)",
+    "url": "https://www.tapetownstudio.com/"
+  },
+  "contributors": [
+    {
+      "name": "Rasmus Bredvig",
+      "url": "https://www.tapetownstudio.com/rasmus-bredvig"
+    },
+    {
+      "name": "Gustav Scheel",
+      "url": "https://www.tapetownstudio.com/gustav-scheel"
+    }
+  ],
+  "homepage": "https://tempo.tapetownstudio.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tapetown-Audio/tempo-map-extractor.git",
+    "directory": "packages/core"
+  },
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": [
+    "src/"
+  ],
+  "scripts": {
+    "test": "node --test test/tempo-map-extractor.test.js"
+  },
+  "keywords": [
+    "audio",
+    "dsp",
+    "tempo-map",
+    "beat-tracking",
+    "bpm",
+    "midi",
+    "smf",
+    "wav",
+    "recording",
+    "mixing",
+    "daw"
+  ],
+  "license": "MIT"
+}

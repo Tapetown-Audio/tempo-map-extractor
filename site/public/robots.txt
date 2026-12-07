@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tempo.tapetownstudio.com/sitemap.xml
