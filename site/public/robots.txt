@@ -1,4 +1,27 @@
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 User-agent: *
 Allow: /
 
 Sitemap: https://tempo.tapetownstudio.com/sitemap.xml
+# Agent catalog: https://tempo.tapetownstudio.com/llms.txt
+# Full tools hub: https://tools.tapetownstudio.com/llms.txt

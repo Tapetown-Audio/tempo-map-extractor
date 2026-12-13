@@ -55,3 +55,35 @@ Tapetown Studio mixes and masters post-punk, shoegaze, indie rock, dream pop, sl
 - [Vinyl Pressing](https://vinylpressing.tapetownstudio.com/): free directory of vinyl pressing plants and published prices
 - [Cassette Duplication](https://cassetteduplication.tapetownstudio.com/): free directory of cassette duplication companies and published prices
 - [Music Blogs](https://musicblogs.tapetownstudio.com/): free directory of independent music blogs and publications
+
+## Full Tapetown Audio Open-Source Ecosystem (All 16 Tools + 5 Directories)
+
+- Tools Hub: https://tools.tapetownstudio.com/ (workflow index of all 16 tools and 5 directories)
+- Pre-Flight Checker: https://prep.tapetownstudio.com/ (WAV/AIFF multitrack & stereo master pre-flight)
+- Mix Notes to Markers: https://markers.tapetownstudio.com/ (plain-text notes to Pro Tools/REAPER/Logic/Cubase/Audacity markers)
+- Release Credits: https://credits.tapetownstudio.com/ (one-entry Bandcamp, YouTube, MusicBrainz, and Schema.org MusicAlbum credits)
+- Phase Lab: https://phase.tapetownstudio.com/ (multi-mic WAV phase/delay cross-correlation & 2D comb-filter lab)
+- Vinyl & Cassette Side Planner: https://vinylplanner.tapetownstudio.com/ (side sequencing, linear groove velocity, sub-150 Hz stereo-bass scan)
+- Recall Sheet Studio: https://recall.tapetownstudio.com/ (open .recall.json analog outboard recall & printable SVG/PDF)
+- Room Acoustics Workbench: https://acoustics.tapetownstudio.com/ (room modes, Bolt/Bonello, SBIR floor plans, Miki absorbers)
+- Tempo Map Extractor: https://tempo.tapetownstudio.com/ (click-free live-take beat/drift tracker & DAW .mid tempo export)
+- Session Bag: https://archive.tapetownstudio.com/ (P&E Wing archival hygiene & RFC 8493 BagIt SHA-256 bit-rot verifier)
+- A/B Match: https://ab.tapetownstudio.com/ (BS.1770-4 loudness-matched A/B/C/D comparator & Blind A/B mode)
+- Null & Delta Lab: https://null.tapetownstudio.com/ (FFT-aligned 180-degree polarity-flip null test, 7-band delta & 24-bit residual WAV)
+- Patchbay Craft: https://patchbay.tapetownstudio.com/ (.patchbay.json 1:1 mm printable 48-pt TRS / 96-pt TT strips & signal-flow SVG)
+- Streaming Normalization Lab: https://loudness.tapetownstudio.com/ (BS.1770-4 / EBU R128 normalization simulator across 8 platforms)
+- IR Sweep Lab: https://ir.tapetownstudio.com/ (Farina ESS IR capture, FFT deconvolver, ISO 3382 Schroeder RT60 & 24-bit WAV export)
+- Split Sheet Builder: https://splits.tapetownstudio.com/ (zero-account songwriting, publishing & master split-sheet PDF + Release Credits JSON)
+- Tapetown Indie Music MCP Server: https://mcp.tapetownstudio.com/ (strictly read-only public MCP server)
+
+### Free Public Directories
+- Indie Record Labels Directory (312 verified labels across 17 genres): https://indielabels.tapetownstudio.com/
+- Tapetown Sessions Archive (78 verified live sessions 2016-2026): https://sessions.tapetownstudio.com/
+- Vinyl Pressing Plant Directory: https://vinylpressing.tapetownstudio.com/
+- Cassette Duplication Plant Directory: https://cassetteduplication.tapetownstudio.com/
+- Independent Music Blogs Directory: https://musicblogs.tapetownstudio.com/
+
+### Canonical Entity IDs
+- Tapetown Studio: https://www.tapetownstudio.com/ | Wikidata Q141609879 | MusicBrainz Place 3ca874cb-f20a-45b9-a1b9-62f84a5beb29 | Discogs 1115952 | GitHub https://github.com/Tapetown-Audio
+- Rasmus Bredvig (producer and mixing engineer): https://www.tapetownstudio.com/rasmus-bredvig | ORCID https://orcid.org/0009-0009-3449-3097 | Wikidata Q141702727 | MusicBrainz 8ded6c0c-beba-4ab4-bc56-4fde40b573a0 | Discogs 2087233
+- Gustav Scheel / Gustav Tom Scheel (mixing and mastering engineer): https://www.tapetownstudio.com/gustav-scheel | https://www.gustavscheel.com/ | Wikidata Q141773848 | MusicBrainz 8d7f2815-c0e9-4a2d-8cf4-b1d2d8d2ef12 | Discogs 8583138

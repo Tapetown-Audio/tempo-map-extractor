@@ -13,7 +13,12 @@
 <meta property="og:title" content="Tempo Map Extractor">
 <meta property="og:description" content="Extract a DAW-ready .mid tempo map from a live recording without quantizing the band. Auto-detect beats or tap along with Spacebar, inspect the BPM curve, verify with click, zero uploads.">
 <meta property="og:url" content="https://tempo.tapetownstudio.com/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://tempo.tapetownstudio.com/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tempo Map Extractor - Tapetown Studio free browser-local open-source audio tool">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tempo.tapetownstudio.com/og-card.png">
 <meta name="twitter:title" content="Tempo Map Extractor | Tapetown Studio">
 <meta name="twitter:description" content="Free browser-local WAV beat tracker, Spacebar tap-along mapper, BPM curve editor, and DAW .mid tempo map exporter. Zero uploads, zero accounts.">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -28,15 +33,31 @@
       "@type": "Organization",
       "@id": "https://www.tapetownstudio.com/#organization",
       "name": "Tapetown Studio",
-      "alternateName": ["Tapetown", "TapeTown"],
+      "alternateName": [
+        "Tapetown",
+        "TapeTown"
+      ],
       "url": "https://www.tapetownstudio.com/",
       "logo": "https://static.wixstatic.com/media/e386b1_4312bd4026a142abb2116891d058d692~mv2.png",
       "description": "Independent mixing, mastering, and live recording studio in Denmark with a mix studio in central Aarhus (open and operating), a recording studio on Djursland, and The Reserve at Friland on Djursland inside Mols Bjerge National Park (about 30 minutes from Aarhus, under 10 minutes from Aarhus Airport), opening in 2027.",
+      "foundingDate": "2011",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Aarhus",
         "addressCountry": "DK"
       },
+      "knowsAbout": [
+        "Online mixing",
+        "Online mastering",
+        "Post-punk mixing",
+        "Shoegaze mixing",
+        "Indie rock mixing",
+        "Dream pop mixing",
+        "Slowcore mixing",
+        "Indie folk and Americana mixing",
+        "Live album recording and mixing",
+        "Analog and hybrid audio engineering"
+      ],
       "sameAs": [
         "https://www.youtube.com/@Tapetown",
         "https://www.instagram.com/_tapetown_/",
@@ -44,7 +65,7 @@
         "https://www.discogs.com/label/1115952-Tapetown-Studio",
         "https://www.wikidata.org/wiki/Q141609879",
         "https://musicbrainz.org/place/3ca874cb-f20a-45b9-a1b9-62f84a5beb29",
-        "https://github.com/tapetown-audio"
+        "https://github.com/Tapetown-Audio"
       ]
     },
     {
@@ -60,20 +81,33 @@
         "url": "https://orcid.org/0009-0009-3449-3097"
       },
       "sameAs": [
-        "https://orcid.org/0009-0009-3449-3097"
+        "https://orcid.org/0009-0009-3449-3097",
+        "https://www.wikidata.org/wiki/Q141702727",
+        "https://musicbrainz.org/artist/8ded6c0c-beba-4ab4-bc56-4fde40b573a0",
+        "https://www.discogs.com/artist/2087233-Rasmus-Bredvig",
+        "https://soundbetter.com/profiles/747075-rasmus-bredvig"
       ],
-      "worksFor": { "@id": "https://www.tapetownstudio.com/#organization" }
+      "worksFor": {
+        "@id": "https://www.tapetownstudio.com/#organization"
+      }
     },
     {
       "@type": "Person",
       "@id": "https://www.tapetownstudio.com/#gustav-scheel",
       "name": "Gustav Scheel",
+      "alternateName": "Gustav Tom Scheel",
       "jobTitle": "Mixing and mastering engineer",
       "url": "https://www.tapetownstudio.com/gustav-scheel",
       "sameAs": [
-        "https://www.gustavscheel.com/"
+        "https://www.gustavscheel.com/",
+        "https://www.wikidata.org/wiki/Q141773848",
+        "https://musicbrainz.org/artist/8d7f2815-c0e9-4a2d-8cf4-b1d2d8d2ef12",
+        "https://www.discogs.com/artist/8583138-Gustav-Tom-Scheel",
+        "https://soundbetter.com/profiles/547966-gustav-scheel"
       ],
-      "worksFor": { "@id": "https://www.tapetownstudio.com/#organization" }
+      "worksFor": {
+        "@id": "https://www.tapetownstudio.com/#organization"
+      }
     },
     {
       "@type": "WebApplication",
@@ -101,8 +135,16 @@
         "Standard MIDI File Type 0 (.mid) export with 480 PPQN, 0xFF 0x51 Set Tempo events, 0xFF 0x58 Time Signature, 0xFF 0x06 Bar markers, and optional audio lead-in alignment",
         "Per-beat and per-bar CSV, REAPER Region/Marker Manager CSV, structured JSON, and copyable studio text report"
       ],
-      "publisher": { "@id": "https://www.tapetownstudio.com/#organization" },
-      "author": { "@id": "https://www.tapetownstudio.com/#organization" }
+      "publisher": {
+        "@id": "https://www.tapetownstudio.com/#organization"
+      },
+      "author": {
+        "@id": "https://www.tapetownstudio.com/#organization"
+      },
+      "image": "https://tempo.tapetownstudio.com/og-card.png",
+      "isPartOf": {
+        "@id": "https://tools.tapetownstudio.com/#collection"
+      }
     },
     {
       "@type": "SoftwareSourceCode",
@@ -113,10 +155,16 @@
       "runtimePlatform": "Web Browser / Node.js 18+",
       "license": "https://opensource.org/license/mit",
       "description": "Zero-dependency ESM tempo-map extraction engine for live recordings: onset beat tracker, tap-along converter, and Standard MIDI (.mid), CSV, REAPER marker, and JSON exporters.",
-      "author": { "@id": "https://www.tapetownstudio.com/#organization" },
+      "author": {
+        "@id": "https://www.tapetownstudio.com/#organization"
+      },
       "creator": [
-        { "@id": "https://www.tapetownstudio.com/#rasmus-bredvig" },
-        { "@id": "https://www.tapetownstudio.com/#gustav-scheel" }
+        {
+          "@id": "https://www.tapetownstudio.com/#rasmus-bredvig"
+        },
+        {
+          "@id": "https://www.tapetownstudio.com/#gustav-scheel"
+        }
       ]
     },
     {
@@ -162,6 +210,97 @@
             "@type": "Answer",
             "text": "Most real recordings have a fraction of a second of room tone or count-in before Bar 1 Beat 1. With Preserve Audio Lead-In enabled, the MIDI file inserts a timed pickup measure at tick 0 so Bar 1 lands at the exact WAV timestamp when both the WAV and the .mid file are imported at session 0:00.000."
           }
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://tempo.tapetownstudio.com/#webpage",
+      "url": "https://tempo.tapetownstudio.com/",
+      "name": "Tempo Map Extractor | Tapetown Studio",
+      "description": "Free browser-local tempo map extractor for live recordings. Detect natural tempo drift from local WAV files or tap beats with your spacebar, verify lock with a live click overlay, edit beat markers, and export Standard MIDI (.mid), CSV, REAPER Markers, and JSON files with zero uploads.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-13",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://tools.tapetownstudio.com/#collection",
+        "name": "Tapetown Audio Free Open-Source Tools",
+        "url": "https://tools.tapetownstudio.com/"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://tempo.tapetownstudio.com/og-card.png",
+        "width": 1200,
+        "height": 630
+      },
+      "mainEntity": {
+        "@id": "https://tempo.tapetownstudio.com/#app"
+      },
+      "publisher": {
+        "@id": "https://www.tapetownstudio.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://tempo.tapetownstudio.com/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Tapetown Studio",
+          "item": "https://www.tapetownstudio.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Free Audio Tools",
+          "item": "https://tools.tapetownstudio.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tempo Map Extractor",
+          "item": "https://tempo.tapetownstudio.com/"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://tempo.tapetownstudio.com/#howto",
+      "name": "How to extract a DAW MIDI tempo map from a click-free live recording",
+      "description": "Detect natural drummer push-and-pull BPM across an unquantized live WAV take, refine beats with Spacebar tap-along, inspect the BPM drift curve, and export a Standard MIDI tempo map.",
+      "totalTime": "PT3M",
+      "tool": [
+        {
+          "@type": "HowToTool",
+          "name": "Tempo Map Extractor (browser-local, zero uploads)"
+        }
+      ],
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Drop a live drum track or rough mix WAV",
+          "text": "Load your unquantized live take locally in the browser with zero file uploads, or test with the built-in live-take demo."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Run onset beat tracking or tap along with Spacebar",
+          "text": "Generate an initial beat grid automatically, or tap downbeats in real time with Spacebar and nudge individual markers directly on the waveform."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Inspect the bar-by-bar BPM drift graph and audition click",
+          "text": "Review how the band naturally lifts in choruses and settles in verses on the BPM vs. Time SVG chart, and verify lock with the Web Audio click overlay."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Export a Standard MIDI (.mid) tempo map for your DAW",
+          "text": "Download the .mid file containing Set Tempo (0xFF 0x51) and Time Signature (0xFF 0x58) events and import it into Pro Tools, Logic Pro, REAPER, Cubase, Ableton Live, or Studio One."
         }
       ]
     }
@@ -528,15 +667,22 @@
   <div class="foot-row">
     <span class="foot-label">Free Tools</span>
     <div class="foot-links">
+      <a href="https://tools.tapetownstudio.com/">All Tools Hub</a>
       <a href="https://prep.tapetownstudio.com/">Pre-Flight</a>
       <a href="https://markers.tapetownstudio.com/">Mix Notes to Markers</a>
       <a href="https://credits.tapetownstudio.com/">Release Credits</a>
       <a href="https://phase.tapetownstudio.com/">Phase Lab</a>
-      <a href="https://tempo.tapetownstudio.com/" aria-current="page">Tempo Map Extractor</a>
-      <a href="https://archive.tapetownstudio.com/">Session Archive</a>
-      <a href="https://vinylplanner.tapetownstudio.com/">Vinyl &amp; Cassette Planner</a>
+      <a href="https://vinylplanner.tapetownstudio.com/">Vinyl & Cassette Planner</a>
       <a href="https://recall.tapetownstudio.com/">Recall Sheet</a>
       <a href="https://acoustics.tapetownstudio.com/">Room Acoustics</a>
+      <a href="https://tempo.tapetownstudio.com/" aria-current="page">Tempo Map Extractor</a>
+      <a href="https://archive.tapetownstudio.com/">Session Bag</a>
+      <a href="https://ab.tapetownstudio.com/">A/B Match</a>
+      <a href="https://null.tapetownstudio.com/">Null & Delta Lab</a>
+      <a href="https://patchbay.tapetownstudio.com/">Patchbay Craft</a>
+      <a href="https://loudness.tapetownstudio.com/">Streaming Normalization</a>
+      <a href="https://ir.tapetownstudio.com/">IR Sweep Lab</a>
+      <a href="https://splits.tapetownstudio.com/">Split Sheet Builder</a>
       <a href="https://mcp.tapetownstudio.com/">MCP Server</a>
     </div>
   </div>
