@@ -158,6 +158,8 @@ export interface EncodeMidiOptions {
   trackName?: string;
   includeBarMarkers?: boolean;
   preserveLeadIn?: boolean;
+  /** Adds one near-silent note across the whole file so Ableton Live reads the tempo changes. Default false. */
+  includeGuideNote?: boolean;
 }
 
 export interface DecodedMidiTempoMap {

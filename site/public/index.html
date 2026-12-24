@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tempo Map Extractor | Tapetown Studio</title>
-<meta name="description" content="Free browser-local tempo map extractor for live recordings. Detect natural tempo drift from a WAV or tap beats with your spacebar, audition with click, and export DAW .mid tempo maps.">
+<title>Tempo Map Extractor: From Live Recording to MIDI Tempo Map</title>
+<meta name="description" content="Make a MIDI tempo map from a WAV of a band playing without a click, so the bars in Pro Tools, Logic, Cubase, REAPER or Live follow the drummer. Free, in the browser.">
 <link rel="canonical" href="https://tempo.tapetownstudio.com/">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tapetown Studio">
-<meta property="og:title" content="Tempo Map Extractor">
-<meta property="og:description" content="Extract a DAW-ready .mid tempo map from a live recording without quantizing the band. Auto-detect beats or tap along with Spacebar, inspect the BPM curve, verify with click, zero uploads.">
+<meta property="og:title" content="Tempo Map Extractor: From Live Recording to MIDI Tempo Map">
+<meta property="og:description" content="Make a MIDI tempo map from a WAV of a band playing without a click, so the bars in Pro Tools, Logic, Cubase, REAPER or Live follow the drummer. Free, in the browser.">
 <meta property="og:url" content="https://tempo.tapetownstudio.com/">
 <meta property="og:image" content="https://tempo.tapetownstudio.com/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -19,8 +19,8 @@
 <meta property="og:image:alt" content="Tempo Map Extractor - Tapetown Studio free browser-local open-source audio tool">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tempo.tapetownstudio.com/og-card.png">
-<meta name="twitter:title" content="Tempo Map Extractor | Tapetown Studio">
-<meta name="twitter:description" content="Free browser-local WAV beat tracker, Spacebar tap-along mapper, BPM curve editor, and DAW .mid tempo map exporter. Zero uploads, zero accounts.">
+<meta name="twitter:title" content="Tempo Map Extractor: From Live Recording to MIDI Tempo Map">
+<meta name="twitter:description" content="Make a MIDI tempo map from a WAV of a band playing without a click, so the bars in Pro Tools, Logic, Cubase, REAPER or Live follow the drummer. Free, in the browser.">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/hanken-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -38,7 +38,7 @@
         "TapeTown"
       ],
       "url": "https://www.tapetownstudio.com/",
-      "logo": "https://static.wixstatic.com/media/e386b1_4312bd4026a142abb2116891d058d692~mv2.png",
+      "logo": "https://tempo.tapetownstudio.com/logo.png",
       "description": "Independent mixing, mastering, and live recording studio in Denmark with a mix studio in central Aarhus (open and operating), a recording studio on Djursland, and The Reserve at Friland on Djursland inside Mols Bjerge National Park (about 30 minutes from Aarhus, under 10 minutes from Aarhus Airport), opening in 2027.",
       "foundingDate": "2011",
       "address": {
@@ -46,18 +46,6 @@
         "addressLocality": "Aarhus",
         "addressCountry": "DK"
       },
-      "knowsAbout": [
-        "Online mixing",
-        "Online mastering",
-        "Post-punk mixing",
-        "Shoegaze mixing",
-        "Indie rock mixing",
-        "Dream pop mixing",
-        "Slowcore mixing",
-        "Indie folk and Americana mixing",
-        "Live album recording and mixing",
-        "Analog and hybrid audio engineering"
-      ],
       "sameAs": [
         "https://www.youtube.com/@Tapetown",
         "https://www.instagram.com/_tapetown_/",
@@ -125,7 +113,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "Free browser-local tempo map extractor for live recordings. Detect natural tempo drift from local WAV files or tap beats with your spacebar, verify lock with a live click overlay, edit beat markers, and export Standard MIDI (.mid), CSV, REAPER Markers, and JSON files with zero uploads.",
+      "description": "Make a MIDI tempo map from a WAV of a band playing without a click, so the bars in Pro Tools, Logic, Cubase, REAPER or Live follow the drummer. Free, in the browser.",
       "featureList": [
         "Browser-local WAV reader supporting 16/24/32-bit PCM, 32/64-bit IEEE float, BWF, and RF64",
         "Percussion-focused 60-2500 Hz multi-band onset detector and adaptive dynamic-programming beat tracker",
@@ -165,12 +153,23 @@
         {
           "@id": "https://www.tapetownstudio.com/#gustav-scheel"
         }
-      ]
+      ],
+      "targetProduct": {
+        "@id": "https://tempo.tapetownstudio.com/#app"
+      }
     },
     {
       "@type": "FAQPage",
       "@id": "https://tempo.tapetownstudio.com/#faq",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I import the tempo map into Ableton Live?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tick Add a guide note for Ableton Live before you download the .mid, then drag it into Arrangement View and say yes when Live asks about tempo. Live only reads tempo changes as far as there is a MIDI note, so the file needs one note that lasts the whole song. You can delete the clip afterwards."
+          }
+        },
         {
           "@type": "Question",
           "name": "Why build a tempo map instead of quantizing a live band to a grid?",
@@ -192,7 +191,7 @@
           "name": "Which DAWs can import the exported .mid tempo map?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The exported file is a standard SMF Type 0 MIDI file at 480 PPQN containing 0xFF 0x51 Set Tempo events, 0xFF 0x58 Time Signature events, and 0xFF 0x06 Bar markers. It imports directly into Pro Tools, Logic Pro, Cubase, REAPER, Ableton Live, and Studio One."
+            "text": "Pro Tools, Logic Pro, Cubase, REAPER, Ableton Live and Studio One (now Fender Studio Pro). It is a Type 0 MIDI file at 480 ticks per beat with tempo changes, time signature and bar markers. For Ableton Live, tick the guide note option first."
           }
         },
         {
@@ -217,15 +216,15 @@
       "@type": "WebPage",
       "@id": "https://tempo.tapetownstudio.com/#webpage",
       "url": "https://tempo.tapetownstudio.com/",
-      "name": "Tempo Map Extractor | Tapetown Studio",
-      "description": "Free browser-local tempo map extractor for live recordings. Detect natural tempo drift from local WAV files or tap beats with your spacebar, verify lock with a live click overlay, edit beat markers, and export Standard MIDI (.mid), CSV, REAPER Markers, and JSON files with zero uploads.",
+      "name": "Tempo Map Extractor: From Live Recording to MIDI Tempo Map",
+      "description": "Make a MIDI tempo map from a WAV of a band playing without a click, so the bars in Pro Tools, Logic, Cubase, REAPER or Live follow the drummer. Free, in the browser.",
       "inLanguage": "en",
       "datePublished": "2026-12-06",
-      "dateModified": "2026-12-13",
+      "dateModified": "2026-12-24",
       "isPartOf": {
         "@type": "CollectionPage",
         "@id": "https://tools.tapetownstudio.com/#collection",
-        "name": "Tapetown Audio Free Open-Source Tools",
+        "name": "Free audio tools for recording, mixing and mastering",
         "url": "https://tools.tapetownstudio.com/"
       },
       "primaryImageOfPage": {
@@ -264,45 +263,6 @@
           "item": "https://tempo.tapetownstudio.com/"
         }
       ]
-    },
-    {
-      "@type": "HowTo",
-      "@id": "https://tempo.tapetownstudio.com/#howto",
-      "name": "How to extract a DAW MIDI tempo map from a click-free live recording",
-      "description": "Detect natural drummer push-and-pull BPM across an unquantized live WAV take, refine beats with Spacebar tap-along, inspect the BPM drift curve, and export a Standard MIDI tempo map.",
-      "totalTime": "PT3M",
-      "tool": [
-        {
-          "@type": "HowToTool",
-          "name": "Tempo Map Extractor (browser-local, zero uploads)"
-        }
-      ],
-      "step": [
-        {
-          "@type": "HowToStep",
-          "position": 1,
-          "name": "Drop a live drum track or rough mix WAV",
-          "text": "Load your unquantized live take locally in the browser with zero file uploads, or test with the built-in live-take demo."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 2,
-          "name": "Run onset beat tracking or tap along with Spacebar",
-          "text": "Generate an initial beat grid automatically, or tap downbeats in real time with Spacebar and nudge individual markers directly on the waveform."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 3,
-          "name": "Inspect the bar-by-bar BPM drift graph and audition click",
-          "text": "Review how the band naturally lifts in choruses and settles in verses on the BPM vs. Time SVG chart, and verify lock with the Web Audio click overlay."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 4,
-          "name": "Export a Standard MIDI (.mid) tempo map for your DAW",
-          "text": "Download the .mid file containing Set Tempo (0xFF 0x51) and Time Signature (0xFF 0x58) events and import it into Pro Tools, Logic Pro, REAPER, Cubase, Ableton Live, or Studio One."
-        }
-      ]
     }
   ]
 }
@@ -329,8 +289,9 @@
 
 <main id="content">
 <section class="block lead" aria-labelledby="tool-heading">
-  <h1 class="intro" id="tool-heading">Tempo Map Extractor</h1>
-  <p class="sub-intro">Extract a DAW-ready <code>.mid</code> tempo map from a live recording without quantizing the band. Auto-detect drifting beats or tap along with Spacebar, verify lock with a live click overlay, and export for Pro Tools, Logic Pro, Cubase, REAPER, Ableton Live, and Studio One. Zero uploads, zero accounts, MIT open source.</p>
+  <h1 class="intro" id="tool-heading">Make a tempo map from a live recording</h1>
+  <p class="sub-intro">Tempo Map Extractor finds the beats in a WAV of a band playing without a click and writes a MIDI tempo map, so the bars in your DAW follow the drummer.</p>
+  <p class="sub-intro">If the beat is too soft to detect, tap it in with the spacebar. Check it against a click, move any beat that is off, and export for Pro Tools, Logic Pro, Cubase, REAPER, Ableton Live or Studio One. The file stays on your computer.</p>
 
   <div class="track-box" id="drop-wav" tabindex="0" role="button" aria-label="Select or drop a local WAV file">
     <div class="track-box-head">
@@ -518,6 +479,10 @@
           <input type="checkbox" id="opt-bar-markers" checked>
           Include Bar markers
         </label>
+        <label class="check-label">
+          <input type="checkbox" id="opt-guide-note">
+          Add a guide note for Ableton Live (one near-silent note as long as the song)
+        </label>
       </div>
       <div class="action-strip">
         <button type="button" class="btn btn-primary btn-plain" id="dl-midi-btn">Download .mid Tempo Map</button>
@@ -562,7 +527,7 @@
         </tr>
         <tr>
           <td class="bright">Logic Pro</td>
-          <td><code>File &rarr; Import &rarr; MIDI File...</code> (or drag the <code>.mid</code> onto the Tracks area) and confirm <strong>Import Tempo? Yes</strong>.</td>
+          <td><code>File &rarr; Import &rarr; MIDI File...</code> and say <strong>yes</strong> if Logic asks about tempo. If it does not ask, open the <code>.mid</code> as a new project instead, which brings the tempo with it.</td>
           <td>Disable Flex Time on recorded audio tracks first so the audio stays unaltered while the grid conforms.</td>
         </tr>
         <tr>
@@ -577,11 +542,11 @@
         </tr>
         <tr>
           <td class="bright">Ableton Live</td>
-          <td>Drag the <code>.mid</code> into Arrangement View at 1.1.1 and click <strong>Yes</strong> when prompted to import tempo and time signature.</td>
+          <td>Tick <strong>Add a guide note for Ableton Live</strong> before you download. Drag the <code>.mid</code> into Arrangement View at 1.1.1 and click <strong>Yes</strong> when Live asks about tempo and time signature.</td>
           <td>Turn <strong>Warp OFF</strong> on live multitrack clips before importing so the clips keep their original timing under the moving Master Tempo curve.</td>
         </tr>
         <tr>
-          <td class="bright">Studio One</td>
+          <td class="bright">Studio One / Fender Studio Pro</td>
           <td>Drag the <code>.mid</code> file directly into the Tempo Track lane (or open via <code>Song &rarr; Import File</code>).</td>
           <td>Set audio track Timestretch mode to <strong>Don't Follow</strong> so the grid maps to the take without stretching audio.</td>
         </tr>
@@ -605,6 +570,10 @@
   <h2>Frequently asked questions</h2>
   <div class="faq-list">
     <div class="faq-item">
+      <h3 class="faq-q">How do I import the tempo map into Ableton Live?</h3>
+      <p class="faq-a">Tick <strong>Add a guide note for Ableton Live</strong> before you download the <code>.mid</code>, then drag it into Arrangement View and say yes when Live asks about tempo. Live only reads tempo changes <a href="https://help.ableton.com/hc/en-us/articles/360003387979-Importing-a-tempo-map">as far as there is a MIDI note</a>, so the file needs one note that lasts the whole song. You can delete the clip afterwards.</p>
+    </div>
+    <div class="faq-item">
       <h3 class="faq-q">Why build a tempo map instead of quantizing a live band to a grid?</h3>
       <p class="faq-a">Quantizing stretches audio to force a band onto a fixed BPM, which introduces phase smear across multi-mic drums and removes the natural push and pull between verses and choruses. A tempo map bends the DAW timeline to follow the band instead, giving you bar lines, tempo-synced delays, and easy punch-ins while leaving the recorded audio untouched.</p>
     </div>
@@ -614,7 +583,7 @@
     </div>
     <div class="faq-item">
       <h3 class="faq-q">Which DAWs can import the exported .mid tempo map?</h3>
-      <p class="faq-a">The exported file is a standard SMF Type 0 MIDI file at 480 PPQN containing <code>0xFF 0x51</code> Set Tempo events, <code>0xFF 0x58</code> Time Signature events, and <code>0xFF 0x06</code> Bar markers. It imports directly into Pro Tools, Logic Pro, Cubase, REAPER, Ableton Live, and Studio One.</p>
+      <p class="faq-a">Pro Tools, Logic Pro, Cubase, REAPER, Ableton Live and Studio One (now Fender Studio Pro). It is a Type 0 MIDI file at 480 ticks per beat with tempo changes, time signature and bar markers. For Ableton Live, tick the guide note option first.</p>
     </div>
     <div class="faq-item">
       <h3 class="faq-q">When should I use Tap-Along Mode instead of Auto-Detect Beats?</h3>
@@ -627,84 +596,29 @@
   </div>
 </section>
 
-<!-- CALM TAPETOWN ROUTING -->
+<section class="block prose" id="related-tools">
+  <h2>Around the session</h2>
+  <ul class="dash">
+    <li><a href="https://phase.tapetownstudio.com/">Phase Lab</a>: check the drum mics from the same take.</li>
+    <li><a href="https://prep.tapetownstudio.com/">Pre-Flight</a>: check the tracks before you send them for mixing, with the tempo map in the folder.</li>
+    <li><a href="https://markers.tapetownstudio.com/">Mix Notes to Markers</a>: put notes from the band on the same timeline.</li>
+  </ul>
+</section>
+
 <section class="block" id="tapetown-studio" aria-labelledby="studio-heading">
   <div class="routing-box">
-    <h2 class="routing-lead" id="studio-heading">Built at Tapetown Studio. Working on live multitracks or an upcoming mix?</h2>
-    <p class="small">Tapetown Studio mixes and masters post-punk, shoegaze, indie rock, dream pop, slowcore, noise/garage rock, indie folk, Americana, alt-country, indie pop, and live albums remotely for bands in Europe, the UK, the US, Canada, Australia, and Scandinavia. Every project is quoted individually in DKK, EUR, or USD after hearing a rough mix, with no public prices.</p>
-    <div class="routing-grid">
-      <div class="routing-card">
-        <div class="routing-name">Rasmus Bredvig</div>
-        <div class="routing-role">Producer and mixing engineer</div>
-        <p class="small">Hybrid analog mixing for post-punk, shoegaze, indie rock, dream pop, noise/garage rock, and live albums.</p>
-        <div class="routing-links">
-          <a href="https://www.tapetownstudio.com/online-mixing">Online mixing</a>
-          <a href="https://www.tapetownstudio.com/post-punk-mixing">Post-punk</a>
-          <a href="https://www.tapetownstudio.com/shoegaze-mixing">Shoegaze</a>
-          <a href="https://www.tapetownstudio.com/indie-rock-mixing">Indie rock</a>
-          <a href="https://www.tapetownstudio.com/live-recording-mixing">Live albums</a>
-          <a href="https://www.tapetownstudio.com/rasmus-bredvig">Profile</a>
-        </div>
-      </div>
-      <div class="routing-card">
-        <div class="routing-name">Gustav Scheel</div>
-        <div class="routing-role">Mixing and mastering engineer</div>
-        <p class="small">Mixing for indie folk, Americana, alt-country, slowcore, and indie pop, plus dynamic mastering for streaming, vinyl, and cassette.</p>
-        <div class="routing-links">
-          <a href="https://www.tapetownstudio.com/folk-country-mixing">Folk &amp; Americana</a>
-          <a href="https://www.tapetownstudio.com/online-mastering">Online mastering</a>
-          <a href="https://www.tapetownstudio.com/gustav-scheel">Profile</a>
-          <a href="https://www.tapetownstudio.com/contact">Request a quote</a>
-        </div>
-      </div>
-    </div>
-    <p class="small muted">Mastering is handled in-house (Gustav Scheel), and with Emil Thomsen at ET Mastering. Send a rough mix via <a href="https://www.tapetownstudio.com/contact">tapetownstudio.com/contact</a> for a personal quote in DKK, EUR, or USD.</p>
+    <h2 class="routing-lead" id="studio-heading">Live recordings at Tapetown Studio</h2>
+    <p class="small">Tapetown Studio does <a href="https://www.tapetownstudio.com/live-recording-mixing">live recording and live album mixing</a> for bands in Europe, the UK, the US, Canada and Australia. Rasmus Bredvig is producer and mixing engineer, Gustav Scheel is mixing and mastering engineer. Every Tapetown project is quoted individually after hearing a rough mix.</p>
+    <p class="small">The case for it: <a href="https://www.tapetownstudio.com/post/why-bands-should-record-without-a-click-track">why bands should record without a click track</a>.</p>
   </div>
 </section>
 </main>
 
 <footer class="site-foot">
   <div class="foot-row">
-    <span class="foot-label">Free Tools</span>
     <div class="foot-links">
-      <a href="https://tools.tapetownstudio.com/">All Tools Hub</a>
-      <a href="https://prep.tapetownstudio.com/">Pre-Flight</a>
-      <a href="https://markers.tapetownstudio.com/">Mix Notes to Markers</a>
-      <a href="https://credits.tapetownstudio.com/">Release Credits</a>
-      <a href="https://phase.tapetownstudio.com/">Phase Lab</a>
-      <a href="https://vinylplanner.tapetownstudio.com/">Vinyl & Cassette Planner</a>
-      <a href="https://recall.tapetownstudio.com/">Recall Sheet</a>
-      <a href="https://acoustics.tapetownstudio.com/">Room Acoustics</a>
-      <a href="https://tempo.tapetownstudio.com/" aria-current="page">Tempo Map Extractor</a>
-      <a href="https://archive.tapetownstudio.com/">Session Bag</a>
-      <a href="https://ab.tapetownstudio.com/">A/B Match</a>
-      <a href="https://null.tapetownstudio.com/">Null & Delta Lab</a>
-      <a href="https://patchbay.tapetownstudio.com/">Patchbay Craft</a>
-      <a href="https://loudness.tapetownstudio.com/">Streaming Normalization</a>
-      <a href="https://ir.tapetownstudio.com/">IR Sweep Lab</a>
-      <a href="https://splits.tapetownstudio.com/">Split Sheet Builder</a>
-      <a href="https://mcp.tapetownstudio.com/">MCP Server</a>
-    </div>
-  </div>
-  <div class="foot-row">
-    <span class="foot-label">Directories &amp; Archive</span>
-    <div class="foot-links">
-      <a href="https://sessions.tapetownstudio.com/">Tapetown Sessions</a>
-      <a href="https://indielabels.tapetownstudio.com/">Indie Labels</a>
-      <a href="https://vinylpressing.tapetownstudio.com/">Vinyl Pressing</a>
-      <a href="https://cassetteduplication.tapetownstudio.com/">Cassette Duplication</a>
-      <a href="https://musicblogs.tapetownstudio.com/">Music Blogs</a>
-    </div>
-  </div>
-  <div class="foot-row">
-    <span class="foot-label">Tapetown Studio</span>
-    <div class="foot-links">
-      <a href="https://www.tapetownstudio.com/">Studio Home</a>
-      <a href="https://www.tapetownstudio.com/online-mixing">Online Mixing</a>
-      <a href="https://www.tapetownstudio.com/online-mastering">Online Mastering</a>
-      <a href="https://www.tapetownstudio.com/contact">Contact</a>
-      <a href="https://thereserve.dk/">The Reserve (2027)</a>
-      <a href="https://github.com/Tapetown-Audio/tempo-map-extractor">GitHub (MIT)</a>
+      <a href="https://tools.tapetownstudio.com/">All 16 free audio tools</a>
+      <a href="https://github.com/Tapetown-Audio/tempo-map-extractor">Source code on GitHub (MIT)</a>
     </div>
   </div>
   <p>Made by <a href="https://www.tapetownstudio.com/">Tapetown Studio</a>: mix studio in central Aarhus (open and operating), recording studio on Djursland, and <a href="https://thereserve.dk/">The Reserve</a> at Friland on Djursland inside Mols Bjerge National Park (about 30 minutes from Aarhus, under 10 minutes from Aarhus Airport), opening in 2027.</p>

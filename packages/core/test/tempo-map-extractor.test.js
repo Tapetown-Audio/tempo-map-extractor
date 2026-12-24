@@ -235,6 +235,62 @@ test("SMF .mid binary encode/decode roundtrip preserves 0xFF 0x51 tempo events a
   assert.ok(Math.abs(decBar.tempoEvents[4].bpm - 124) < 0.05);
 });
 
+test("includeGuideNote adds one held note across the whole map and leaves tempo and markers unchanged", () => {
+  const times = [];
+  let t = 0.45;
+  for (let i = 0; i < 17; i++) {
+    times.push(t);
+    t += 60 / (i < 8 ? 116 : 124);
+  }
+  const map = buildTempoMapFromTaps(times, { beatsPerBar: 4, beatUnit: 4 });
+
+  // Reads every event of the single track and returns note on/off positions in ticks
+  const notesOf = (bytes) => {
+    const notes = [];
+    let pos = 22;
+    let tick = 0;
+    while (pos < bytes.length) {
+      let delta = 0;
+      let b;
+      do {
+        b = bytes[pos++];
+        delta = (delta << 7) | (b & 0x7f);
+      } while (b & 0x80);
+      tick += delta;
+      const status = bytes[pos++];
+      if (status === 0xff) {
+        pos += 2 + bytes[pos + 1]; // every payload here is shorter than 128 bytes
+      } else {
+        notes.push({ status, key: bytes[pos], velocity: bytes[pos + 1], tick });
+        pos += 2;
+      }
+    }
+    return notes;
+  };
+
+  for (const resolution of ["beat", "bar"]) {
+    for (const preserveLeadIn of [true, false]) {
+      const opts = { ppqn: 480, resolution, preserveLeadIn };
+      const plainBytes = encodeTempoMapMidi(map, opts);
+      const guideBytes = encodeTempoMapMidi(map, { ...opts, includeGuideNote: true });
+      const plain = decodeTempoMapMidi(plainBytes);
+      const guide = decodeTempoMapMidi(guideBytes);
+
+      assert.deepEqual(notesOf(plainBytes), []);
+      assert.deepEqual(notesOf(guideBytes), [
+        { status: 0x90, key: 0, velocity: 1, tick: 0 },
+        { status: 0x80, key: 0, velocity: 0, tick: guide.endOfTrackTick },
+      ]);
+      assert.deepEqual(guide, plain);
+    }
+  }
+
+  // Shortest possible map: two beats
+  const twoBeats = buildTempoMapFromTaps([0, 0.5], { beatsPerBar: 4, beatUnit: 4 });
+  const short = notesOf(encodeTempoMapMidi(twoBeats, { includeGuideNote: true, includeBarMarkers: false }));
+  assert.deepEqual(short.map((n) => [n.status, n.tick]), [[0x90, 0], [0x80, 480]]);
+});
+
 test("CSV, REAPER Marker CSV, JSON, and text report exporters produce valid structured output", () => {
   const map = buildTempoMapFromTaps([0.2, 0.7, 1.2, 1.7, 2.2, 2.68, 3.16, 3.64, 4.12], {
     beatsPerBar: 4,
