@@ -1336,6 +1336,7 @@ function init() {
 
   el.optLeadIn = qs("opt-lead-in");
   el.optBarMarkers = qs("opt-bar-markers");
+  el.optGuideNote = qs("opt-guide-note");
   el.dlMidiBtn = qs("dl-midi-btn");
   el.dlCsvBtn = qs("dl-csv-btn");
   el.dlReaperBtn = qs("dl-reaper-btn");
@@ -1524,6 +1525,7 @@ function init() {
       trackName: state.track.baseName,
       includeBarMarkers: el.optBarMarkers.checked,
       preserveLeadIn: el.optLeadIn.checked,
+      includeGuideNote: el.optGuideNote.checked,
     });
     triggerDownload(`${state.track.baseName}-tempo-map.mid`, midiBytes, "audio/midi");
   });

@@ -117,7 +117,9 @@ function clampMpqn(mpqn) {
  *   resolution?: 'beat' | 'bar',
  *   trackName?: string,
  *   includeBarMarkers?: boolean,
- *   preserveLeadIn?: boolean
+ *   preserveLeadIn?: boolean,
+ *   includeGuideNote?: boolean  One near-silent note held across the whole file. Ableton Live only
+ *     reads tempo changes from a MIDI file up to the end of its last note, so without it the map is ignored.
  * }} [options]
  * @returns {Uint8Array}
  */
@@ -139,6 +141,7 @@ export function encodeTempoMapMidi(tempoMap, options = {}) {
     : "Tempo Map";
   const includeBarMarkers = options.includeBarMarkers !== false;
   const preserveLeadIn = Boolean(options.preserveLeadIn);
+  const includeGuideNote = Boolean(options.includeGuideNote);
 
   const numerator = tempoMap.timeSignature?.numerator ?? 4;
   const denominator = tempoMap.timeSignature?.denominator ?? 4;
@@ -287,14 +290,25 @@ export function encodeTempoMapMidi(tempoMap, options = {}) {
   };
 
   let prevTick = 0;
+  let guideNoteOpen = false;
   for (const ev of events) {
     const delta = Math.max(0, ev.tick - prevTick);
+    if (includeGuideNote && !guideNoteOpen && ev.tick > 0) {
+      trackBytes.push(0x00, 0x90, 0, 1); // C-2 at velocity 1, held to the last beat
+      guideNoteOpen = true;
+    }
     pushMeta(delta, ev.metaType, ev.payload);
     prevTick = ev.tick;
   }
 
   // End of Track (0xFF 0x2F 0x00)
   const finalTick = baseTickOffset + (beats.length - 1) * ticksPerBeat;
+  if (includeGuideNote) {
+    if (!guideNoteOpen) trackBytes.push(0x00, 0x90, 0, 1);
+    // Note Off for the guide note (Note On is written right after the tick 0 events)
+    trackBytes.push(...encodeVlq(Math.max(0, finalTick - prevTick)), 0x80, 0, 0);
+    prevTick = finalTick;
+  }
   const endDelta = Math.max(0, finalTick - prevTick);
   pushMeta(endDelta, 0x2f, []);
 

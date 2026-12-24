@@ -1,9 +1,12 @@
 # Tempo Map Extractor (`@tapetown-audio/tempo-map-extractor`)
 
+Tempo Map Extractor finds the beats in a WAV of a band playing without a click and writes a MIDI tempo map, so the bars in your DAW follow the drummer. Use it at [tempo.tapetownstudio.com](https://tempo.tapetownstudio.com/).
+
 Free, zero-dependency, browser-local tempo map extractor for live recordings. Detect natural tempo drift from a WAV file or tap beats with your spacebar, verify lock by ear with a live Web Audio click overlay, edit beat markers on the waveform, and download a Standard MIDI (`.mid`) tempo map for Pro Tools, Logic Pro, Cubase, REAPER, Ableton Live, and Studio One.
 
 - Live browser tool: [https://tempo.tapetownstudio.com/](https://tempo.tapetownstudio.com/)
-- Core npm package: `@tapetown-audio/tempo-map-extractor` (`packages/core/`)
+- Library: `@tapetown-audio/tempo-map-extractor` (`packages/core/`). Not published on npm: clone the repository to use it.
+- For Ableton Live, tick "Add a guide note for Ableton Live" (`includeGuideNote: true` in the library). Live [only reads tempo changes as far as there is a MIDI note](https://help.ableton.com/hc/en-us/articles/360003387979-Importing-a-tempo-map)
 - License: MIT
 - Built by [Tapetown Studio](https://www.tapetownstudio.com/) (mix studio in central Aarhus, open and operating; recording studio on Djursland; [The Reserve](https://thereserve.dk/) at Friland on Djursland inside Mols Bjerge National Park, about 30 minutes from Aarhus and under 10 minutes from Aarhus Airport, opening in 2027).
 
